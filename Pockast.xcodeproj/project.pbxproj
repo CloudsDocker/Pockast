@@ -3,10 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		90AB77A12F947DA2001F8A05 /* PockastShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 90AB77972F947DA2001F8A05 /* PockastShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		90AB77B82F94B4DE001F8A05 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 90AB77B72F94B4DE001F8A05 /* libz.tbd */; };
+		90AB77C12F947DA2001F8A05 /* PDFKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90AB77C02F947DA2001F8A05 /* PDFKit.framework */; };
 		AA0000000000000000000030 /* PockastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000020 /* PockastApp.swift */; };
 		AA0000000000000000000031 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000021 /* AppState.swift */; };
 		AA0000000000000000000032 /* ConversionJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000022 /* ConversionJob.swift */; };
@@ -23,7 +26,34 @@
 		AA000000000000000000003D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002F /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		90AB779F2F947DA2001F8A05 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90AB77962F947DA2001F8A05;
+			remoteInfo = PockastShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		90AB77A22F947DA2001F8A05 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				90AB77A12F947DA2001F8A05 /* PockastShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		90AB77972F947DA2001F8A05 /* PockastShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PockastShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		90AB77B72F94B4DE001F8A05 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+		90AB77C02F947DA2001F8A05 /* PDFKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PDFKit.framework; path = System/Library/Frameworks/PDFKit.framework; sourceTree = SDKROOT; };
 		AA0000000000000000000011 /* Pockast.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pockast.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000020 /* PockastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PockastApp.swift; sourceTree = "<group>"; };
 		AA0000000000000000000021 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
@@ -43,7 +73,30 @@
 		AA000000000000000000002F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		90AB77A52F947DA2001F8A05 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 90AB77962F947DA2001F8A05 /* PockastShareExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		90AB77982F947DA2001F8A05 /* PockastShareExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (90AB77A52F947DA2001F8A05 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = PockastShareExtension; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		90AB77942F947DA2001F8A05 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90AB77B82F94B4DE001F8A05 /* libz.tbd in Frameworks */,
+				90AB77C12F947DA2001F8A05 /* PDFKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000013 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -54,10 +107,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		AA0000000000000000000002 /* RootGroup */ = {
+		90AB77B62F94B4DE001F8A05 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				90AB77B72F94B4DE001F8A05 /* libz.tbd */,
+				90AB77C02F947DA2001F8A05 /* PDFKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000004 /* Pockast */,
+				90AB77982F947DA2001F8A05 /* PockastShareExtension */,
+				90AB77B62F94B4DE001F8A05 /* Frameworks */,
 				AA0000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000011 /* Pockast.app */,
+				90AB77972F947DA2001F8A05 /* PockastShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -136,6 +201,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		90AB77962F947DA2001F8A05 /* PockastShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90AB77A62F947DA2001F8A05 /* Build configuration list for PBXNativeTarget "PockastShareExtension" */;
+			buildPhases = (
+				90AB77932F947DA2001F8A05 /* Sources */,
+				90AB77942F947DA2001F8A05 /* Frameworks */,
+				90AB77952F947DA2001F8A05 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				90AB77982F947DA2001F8A05 /* PockastShareExtension */,
+			);
+			name = PockastShareExtension;
+			packageProductDependencies = (
+			);
+			productName = PockastShareExtension;
+			productReference = 90AB77972F947DA2001F8A05 /* PockastShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		AA0000000000000000000010 /* Pockast */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AA0000000000000000000016 /* Build configuration list for PBXNativeTarget "Pockast" */;
@@ -143,10 +230,12 @@
 				AA0000000000000000000012 /* Sources */,
 				AA0000000000000000000013 /* Frameworks */,
 				AA0000000000000000000014 /* Resources */,
+				90AB77A22F947DA2001F8A05 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				90AB77A02F947DA2001F8A05 /* PBXTargetDependency */,
 			);
 			name = Pockast;
 			productName = Pockast;
@@ -160,9 +249,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
+				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					90AB77962F947DA2001F8A05 = {
+						CreatedOnToolsVersion = 26.2;
+					};
 					AA0000000000000000000010 = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -175,6 +267,8 @@
 			knownRegions = (
 				en,
 				Base,
+				"Base 2",
+				"base 2",
 			);
 			mainGroup = AA0000000000000000000002;
 			productRefGroup = AA0000000000000000000003 /* Products */;
@@ -182,11 +276,19 @@
 			projectRoot = "";
 			targets = (
 				AA0000000000000000000010 /* Pockast */,
+				90AB77962F947DA2001F8A05 /* PockastShareExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		90AB77952F947DA2001F8A05 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000014 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -198,6 +300,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		90AB77932F947DA2001F8A05 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000012 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -220,7 +329,63 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		90AB77A02F947DA2001F8A05 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90AB77962F947DA2001F8A05 /* PockastShareExtension */;
+			targetProxy = 90AB779F2F947DA2001F8A05 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		90AB77A32F947DA2001F8A05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PockastShareExtension/PockastShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PockastShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pockast.app.PockastShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "PockastShareExtension/PockastShareExtension-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		90AB77A42F947DA2001F8A05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PockastShareExtension/PockastShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PockastShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pockast.app.PockastShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "PockastShareExtension/PockastShareExtension-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		AA0000000000000000000017 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -349,6 +514,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Pockast/Resources/Info.plist;
@@ -377,6 +543,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Pockast/Resources/Info.plist;
@@ -399,6 +566,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		90AB77A62F947DA2001F8A05 /* Build configuration list for PBXNativeTarget "PockastShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90AB77A32F947DA2001F8A05 /* Debug */,
+				90AB77A42F947DA2001F8A05 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		AA0000000000000000000015 /* Build configuration list for PBXProject "Pockast" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

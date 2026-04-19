@@ -42,6 +42,7 @@ final class JobQueue {
         for job in state.jobs where job.status == .pending {
             inputContinuation?.yield(job.id)
         }
+        importPendingFromExtension()
     }
 
     /// Stop consuming. Does not cancel an in-flight conversion mid-chunk.
@@ -265,6 +266,41 @@ final class JobQueue {
         if currentBackgroundTaskID != .invalid {
             UIApplication.shared.endBackgroundTask(currentBackgroundTaskID)
             currentBackgroundTaskID = .invalid
+        }
+    }
+
+    // MARK: - Share Extension inbox
+
+    /// Called on app launch and when app becomes active.
+    /// Reads any pending imports written by the Share Extension via App Group and enqueues them.
+    func importPendingFromExtension() {
+        let appGroupID = "group.com.pockast.app"
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID) else { return }
+        let pendingDir = container.appendingPathComponent("pending", isDirectory: true)
+        guard let files = try? FileManager.default.contentsOfDirectory(
+            at: pendingDir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
+        ) else { return }
+
+        struct PendingImport: Decodable { let title: String; let body: String }
+
+        for file in files where file.pathExtension == "json" {
+            defer { try? FileManager.default.removeItem(at: file) }
+            guard let data = try? Data(contentsOf: file),
+                  let item = try? JSONDecoder().decode(PendingImport.self, from: data) else { continue }
+
+            let body = item.body.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !body.isEmpty else { continue }
+
+            let job = ConversionJob(
+                sourceURL: nil,
+                title: item.title.isEmpty ? "Imported document" : item.title,
+                status: .pending,
+                wordCount: TextExtractor.countWords(body)
+            )
+            state.upsert(job)
+            saveSidecarText(body, for: job.id)
+            persistToDisk()
+            inputContinuation?.yield(job.id)
         }
     }
 

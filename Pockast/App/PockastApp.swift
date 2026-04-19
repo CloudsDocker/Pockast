@@ -100,6 +100,10 @@ private struct RootView: View {
         }
         .onAppear { queueBox.ensure(with: appState) }
         .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                // Pick up any documents shared via the Share Extension while the app was inactive.
+                queueBox.queue?.importPendingFromExtension()
+            }
             if newPhase == .background {
                 PockastApp.scheduleBackgroundConversion()
             }

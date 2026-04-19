@@ -2,10 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- Only entitlement required. Omit this entirely if building with a free Apple ID. -->
-    <key>com.apple.developer.background-task-scheduler-permitted-identifiers</key>
-    <array>
-        <string>com.pockast.conversion</string>
-    </array>
+	<key>com.apple.developer.background-task-scheduler-permitted-identifiers</key>
+	<array>
+		<string>com.pockast.conversion</string>
+	</array>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.pockast.app</string>
+	</array>
 </dict>
 </plist>
